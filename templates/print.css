@@ -1,0 +1,1591 @@
+/*
+ * Print Reading Edition — base stylesheet.
+ * Copy to the project root as print.css. Expected adjacent assets:
+ *   assets/fonts.css + assets/fonts/*.woff2  (local subsets)
+ *   assets/figures/figure-01.jpg ...         (cover + body figures)
+ * Includes the optional supplemental reading guide (.guide) and the
+ * compacted contents page needed when a guide feature is added.
+ * Pair with article-print.html and templates/edition-skeleton.html.
+ */
+@import url("assets/fonts.css");
+
+:root {
+  --ink: #16263a;
+  --ink-soft: #273647;
+  --body: #1b2633;
+  --accent: #c14f33;
+  --accent-deep: #9d3d29;
+  --meta: #716858;
+  --faint: #9a907e;
+  --rule: #d7cdbb;
+  --rule-light: #eae3d7;
+  --paper-tint: #fbf8f1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  margin: 0;
+  color: var(--body);
+  background: #ffffff;
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: 10.55pt;
+  line-height: 1.46;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  text-rendering: optimizeLegibility;
+}
+
+@page {
+  size: A4;
+  margin: 19mm 22mm 17mm 22mm;
+}
+
+@page :first {
+  margin: 0;
+}
+
+a {
+  color: var(--accent-deep);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: rgba(157, 61, 41, 0.42);
+  text-decoration-thickness: 0.045em;
+  text-underline-offset: 0.14em;
+  text-decoration-skip-ink: auto;
+}
+
+strong {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ */
+/* Cover                                                               */
+/* ------------------------------------------------------------------ */
+
+.cover {
+  width: 210mm;
+  height: 297mm;
+  padding: 21mm 23mm 16mm;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  break-after: page;
+}
+
+.cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 7.3pt;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.cover-top .brand {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+}
+
+.cover-top .brand::before {
+  content: "";
+  display: block;
+  width: 8mm;
+  height: 1.35pt;
+  background: var(--accent);
+}
+
+.cover-top .edition {
+  color: var(--meta);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.cover-title {
+  margin-top: 23mm;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 88pt;
+  line-height: 0.86;
+  font-weight: 600;
+  letter-spacing: -0.038em;
+  color: var(--ink);
+}
+
+.cover-title .line {
+  display: block;
+}
+
+.cover-title .accent {
+  color: var(--accent);
+}
+
+.cover-title .italic {
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.028em;
+}
+
+.cover-subtitle {
+  margin: 7.5mm 0 0;
+  max-width: 139mm;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 16.5pt;
+  line-height: 1.34;
+  color: #494339;
+  text-wrap: pretty;
+}
+
+.cover-lower {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88mm;
+  column-gap: 9mm;
+  align-items: start;
+  margin-top: 12mm;
+  padding-top: 6mm;
+  border-top: 0.65pt solid var(--rule);
+}
+
+.cover-left {
+  padding-top: 1mm;
+}
+
+.cover-label {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.5pt;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5mm;
+}
+
+.cover-author {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 17pt;
+  line-height: 1.1;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 5mm;
+}
+
+.cover-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5mm 4mm;
+  margin-bottom: 7mm;
+}
+
+.cover-facts .wide {
+  grid-column: 1 / -1;
+}
+
+.cover-fact-label {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.1pt;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--meta);
+  margin-bottom: 0.8mm;
+}
+
+.cover-fact-value {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 10pt;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.cover-quote {
+  margin: 0;
+  padding-left: 4mm;
+  border-left: 1.2pt solid var(--accent);
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 13.2pt;
+  line-height: 1.4;
+  color: #393b3b;
+  text-wrap: pretty;
+}
+
+.cover-quote-source {
+  margin: 2.4mm 0 0 4mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.1pt;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.cover-figure {
+  margin: 0;
+  width: 88mm;
+}
+
+.cover-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0.4pt solid rgba(22, 38, 58, 0.14);
+}
+
+.cover-figure figcaption {
+  display: flex;
+  gap: 2mm;
+  align-items: baseline;
+  margin-top: 2.5mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.8pt;
+  line-height: 1.46;
+  color: var(--meta);
+}
+
+.cover-figure .fig-label {
+  flex: none;
+  font-size: 6.2pt;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.cover-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 5mm;
+  border-top: 0.65pt solid var(--rule);
+  padding-top: 3.3mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.6pt;
+  line-height: 1.3;
+  letter-spacing: 0.055em;
+  color: var(--meta);
+}
+
+.cover-foot .url {
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Contents                                                            */
+/* ------------------------------------------------------------------ */
+
+.toc {
+  break-before: page;
+  padding-top: 1mm;
+}
+
+.toc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10mm;
+  border-bottom: 1.15pt solid var(--ink);
+  padding-bottom: 3.8mm;
+}
+
+.kicker {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.6pt;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.toc-title,
+.back-title,
+.notes-title {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.toc-title {
+  font-size: 36pt;
+  line-height: 1.02;
+  margin-top: 1.8mm;
+}
+
+.toc-summary {
+  text-align: right;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 7.3pt;
+  line-height: 1.65;
+  color: var(--meta);
+  white-space: nowrap;
+  padding-bottom: 0.8mm;
+}
+
+.toc-summary strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.toc-guide {
+  display: flex;
+  align-items: flex-start;
+  gap: 5mm;
+  margin-top: 2.6mm;
+  padding: 2.45mm 4mm 2.35mm 4.3mm;
+  background: var(--paper-tint);
+  border-left: 1.3pt solid var(--accent);
+  break-inside: avoid;
+}
+
+.toc-guide-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.toc-guide-kicker {
+  margin-bottom: 1.05mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 5.95pt;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: 0.135em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.toc-guide-title {
+  display: inline-block;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 12.7pt;
+  line-height: 1.16;
+  font-weight: 600;
+  letter-spacing: -0.006em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.toc-guide-desc {
+  margin-top: 0.9mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.35pt;
+  line-height: 1.45;
+  letter-spacing: 0.025em;
+  color: var(--meta);
+}
+
+.toc-guide .toc-page {
+  padding-top: 3.1mm;
+  flex: none;
+}
+
+.toc-intro {
+  display: flex;
+  align-items: baseline;
+  gap: 3.2mm;
+  padding: 4.7mm 0 3.2mm;
+  border-bottom: 0.5pt solid var(--rule);
+}
+
+.toc-intro .toc-title-link {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 13pt;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.toc-intro .toc-page {
+  margin-left: auto;
+  padding-top: 0;
+}
+
+.toc-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 11mm;
+  align-items: start;
+}
+
+.toc-col {
+  padding-top: 1.4mm;
+}
+
+.toc-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.5mm;
+  padding: 1.55mm 0 1.65mm;
+  border-bottom: 0.4pt solid var(--rule-light);
+  break-inside: avoid;
+}
+
+.toc-num {
+  flex: 0 0 5.7mm;
+  padding-top: 1.2mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.55pt;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: 0.055em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.toc-title-link,
+.toc-back-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.toc-item-title {
+  flex: 1;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 9.35pt;
+  line-height: 1.26;
+  font-weight: 500;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.toc-page {
+  flex: none;
+  padding-top: 0.95mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 7.1pt;
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.toc-back {
+  display: flex;
+  gap: 13mm;
+  margin-top: 1.2mm;
+  padding-top: 2.6mm;
+  border-top: 0.95pt solid var(--ink);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 10pt;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.toc-back-item {
+  display: flex;
+  align-items: baseline;
+  gap: 2.4mm;
+  flex: 1;
+}
+
+.toc-back-item .toc-page {
+  margin-left: auto;
+  padding-top: 0;
+}
+
+.edition-note {
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  column-gap: 10mm;
+  margin-top: 5.2mm;
+  padding-top: 3.6mm;
+  border-top: 0.45pt solid var(--rule);
+}
+
+.edition-note .label {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.3pt;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.8mm;
+}
+
+.edition-note p {
+  margin: 0 0 2mm;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 8.3pt;
+  line-height: 1.43;
+  color: #4d463b;
+  text-wrap: pretty;
+}
+
+.edition-note p:last-child {
+  margin-bottom: 0;
+}
+
+.edition-note .wash {
+  padding: 3.4mm 4.2mm 3.2mm;
+  background: var(--paper-tint);
+  border: 0.45pt solid var(--rule-light);
+}
+
+.print-tips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 8.3pt;
+  line-height: 1.44;
+  color: #4d463b;
+}
+
+.print-tips li {
+  position: relative;
+  padding-left: 4.3mm;
+  margin-bottom: 2.1mm;
+}
+
+.print-tips li:last-child {
+  margin-bottom: 0;
+}
+
+.print-tips li::before {
+  content: "";
+  position: absolute;
+  left: 0.5mm;
+  top: 1.55mm;
+  width: 1.3mm;
+  height: 1.3mm;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ------------------------------------------------------------------ */
+/* Essay                                                               */
+/* ------------------------------------------------------------------ */
+
+.essay {
+  break-before: page;
+  padding-top: 1mm;
+}
+
+.opener {
+  padding-bottom: 5.8mm;
+  margin-bottom: 1.2mm;
+  border-bottom: 0.55pt solid var(--rule);
+}
+
+.essay-kicker {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.7pt;
+  font-weight: 650;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4.2mm;
+}
+
+.essay-kicker::before {
+  content: "";
+  width: 8mm;
+  height: 1.25pt;
+  background: var(--accent);
+}
+
+.essay-title {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 46pt;
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.032em;
+  margin: 0 0 4mm;
+  color: var(--ink);
+}
+
+.essay-title .accent {
+  color: var(--accent);
+}
+
+.essay-title .italic {
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.024em;
+}
+
+.essay-subtitle {
+  margin: 0;
+  max-width: 152mm;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 15.2pt;
+  line-height: 1.34;
+  font-weight: 400;
+  color: #4a443a;
+  text-wrap: pretty;
+}
+
+.essay-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.6mm;
+  margin-top: 6.2mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.8pt;
+  font-weight: 500;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+  color: var(--meta);
+}
+
+.essay-byline .name {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.essay-byline .sep {
+  width: 0.9mm;
+  height: 0.9mm;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.intro {
+  padding-top: 2mm;
+}
+
+.intro p {
+  margin: 0 0 5.2pt;
+  text-align: justify;
+  hyphens: auto;
+  orphans: 2;
+  widows: 2;
+}
+
+.intro p.aside {
+  font-size: 9.6pt;
+  line-height: 1.45;
+  color: #5d5548;
+  font-style: italic;
+  margin-top: 1.8mm;
+  padding-left: 4mm;
+  border-left: 0.9pt solid var(--rule);
+  text-align: left;
+}
+
+.intro .dropcap {
+  float: left;
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 500;
+  font-size: 4.45em;
+  line-height: 0.78;
+  padding: 0.11em 0.13em 0 0;
+  color: var(--accent);
+  font-style: normal;
+}
+
+.section {
+  margin-top: 6.4mm;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.8mm;
+  margin-bottom: 2.1mm;
+  padding-top: 2.5mm;
+  border-top: 0.65pt solid var(--rule);
+  break-after: avoid;
+  break-inside: avoid;
+}
+
+.sec-num {
+  flex: 0 0 6.6mm;
+  padding-top: 1.2mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.7pt;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.section h2 {
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 16.2pt;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.section p {
+  margin: 0 0 5.2pt;
+  text-align: justify;
+  hyphens: auto;
+  orphans: 2;
+  widows: 2;
+  text-wrap: pretty;
+}
+
+.section p:last-child {
+  margin-bottom: 0;
+}
+
+.section .source-line {
+  margin-top: -3.2mm;
+  margin-bottom: 5.2mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 7.2pt;
+  line-height: 1.45;
+  text-align: left;
+  color: var(--meta);
+}
+
+.article-list {
+  margin: 2.0mm 0 4.2mm;
+  padding-left: 6.8mm;
+}
+
+.article-list li {
+  padding-left: 1.1mm;
+  margin-bottom: 1.35mm;
+  line-height: 1.43;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.article-list li:last-child {
+  margin-bottom: 0;
+}
+
+.article-list li::marker {
+  color: var(--accent);
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 0.78em;
+  font-weight: 600;
+}
+
+figure.figure {
+  margin: 3.8mm auto 4.8mm;
+  padding: 0;
+  break-inside: avoid;
+}
+
+figure.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0.4pt solid #e0d6c6;
+}
+
+figure.figure figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 2.3mm;
+  margin-top: 2.35mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 7.05pt;
+  line-height: 1.46;
+  color: var(--meta);
+  text-align: left;
+  text-wrap: pretty;
+}
+
+figure.figure .fig-label {
+  flex: none;
+  font-size: 6.5pt;
+  font-weight: 650;
+  letter-spacing: 0.055em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+figure.figure .fig-desc {
+  flex: 1;
+}
+
+figure.figure .source-line {
+  margin: 1.2mm 0 0 0;
+  padding: 0;
+  border: 0;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 7.05pt;
+  line-height: 1.46;
+  color: var(--meta);
+  text-align: left;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reading guide (reader-supplied supplement)                         */
+/* ------------------------------------------------------------------ */
+
+.guide {
+  break-before: page;
+  padding-top: 1mm;
+}
+
+.guide-opener {
+  margin-bottom: 1.2mm;
+  padding-bottom: 5.6mm;
+  border-bottom: 0.55pt solid var(--rule);
+}
+
+.guide-kicker {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  margin-bottom: 4mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.7pt;
+  font-weight: 650;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.guide-kicker::before {
+  content: "";
+  width: 8mm;
+  height: 1.25pt;
+  background: var(--accent);
+}
+
+.guide-title {
+  margin: 0 0 3.8mm;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 41pt;
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+}
+
+.guide-title .italic {
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.024em;
+}
+
+.guide-title .accent {
+  color: var(--accent);
+}
+
+.guide-deck {
+  margin: 0 0 4.7mm;
+  max-width: 153mm;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 13.7pt;
+  line-height: 1.34;
+  color: #4a443a;
+  text-wrap: pretty;
+}
+
+.guide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.4mm;
+  margin-bottom: 4.3mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.6pt;
+  line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--meta);
+}
+
+.guide-meta .guide-meta-label {
+  margin-right: 1.3mm;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+}
+
+.guide-meta a {
+  color: var(--ink-soft);
+  text-decoration-color: rgba(22, 38, 58, 0.25);
+}
+
+.guide-meta .sep {
+  width: 0.9mm;
+  height: 0.9mm;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.guide-note {
+  margin-top: 1mm;
+  padding: 3.4mm 4.4mm 3.3mm 4.5mm;
+  background: var(--paper-tint);
+  border-left: 1.35pt solid var(--accent);
+  break-inside: avoid;
+}
+
+.guide-note-label {
+  margin-bottom: 1.6mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.25pt;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.guide-note p {
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 11.4pt;
+  line-height: 1.38;
+  color: #3e3b35;
+  text-align: left;
+}
+
+.guide-note .guide-provenance {
+  margin-top: 2.3mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-style: normal;
+  font-size: 6.15pt;
+  line-height: 1.4;
+  font-weight: 550;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+  color: var(--meta);
+}
+
+.guide .section {
+  margin-top: 6.4mm;
+}
+
+.guide .section h2 {
+  font-size: 19pt;
+  line-height: 1.12;
+}
+
+.guide .section-head {
+  margin-bottom: 2.3mm;
+}
+
+.guide h3 {
+  break-after: avoid;
+}
+
+.theme-head {
+  display: flex;
+  align-items: baseline;
+  gap: 2.7mm;
+  margin: 5.6mm 0 1.9mm;
+  padding-top: 2.6mm;
+  border-top: 0.45pt solid var(--rule-light);
+}
+
+.theme-label {
+  flex: none;
+  padding-top: 0.7mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.35pt;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.theme-title {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 14.8pt;
+  font-weight: 600;
+  line-height: 1.17;
+  letter-spacing: -0.008em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.guide-subhead {
+  margin: 4.9mm 0 1.8mm;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 14.4pt;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.008em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.idea-head {
+  margin-top: 4.4mm;
+  padding-top: 2.4mm;
+  border-top: 0.45pt solid var(--rule-light);
+}
+
+.guide .theme-sections {
+  display: flex;
+  align-items: baseline;
+  gap: 2.4mm;
+  margin: 0 0 2mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 7.02pt;
+  line-height: 1.48;
+  color: var(--meta);
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.theme-sections-label {
+  flex: none;
+  font-size: 6.05pt;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.theme-sections-list a {
+  color: #5d5548;
+  text-decoration-line: underline;
+  text-decoration-color: rgba(93, 85, 72, 0.32);
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.14em;
+}
+
+.guide .guide-list {
+  margin-top: 1.2mm;
+  margin-bottom: 2.6mm;
+}
+
+.guide .guide-list li {
+  margin-bottom: 1.25mm;
+}
+
+.guide .critical-list {
+  margin-top: 1.8mm;
+}
+
+.guide .critical-list li {
+  margin-bottom: 2.4mm;
+  line-height: 1.42;
+}
+
+.reading-tip {
+  margin: 2.8mm 0 3.5mm;
+  padding: 2.8mm 4mm 3mm 4.2mm;
+  background: var(--paper-tint);
+  border-left: 1.25pt solid var(--accent);
+  break-inside: avoid;
+}
+
+.reading-tip-label {
+  margin-bottom: 1.15mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.15pt;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.guide .reading-tip p {
+  margin: 0;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 9.25pt;
+  line-height: 1.46;
+  color: #494236;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.short-path {
+  margin: 3.4mm 0 4.5mm;
+  padding: 3.6mm 4.6mm 3.7mm;
+  background: var(--paper-tint);
+  border-top: 0.9pt solid var(--accent);
+  break-inside: avoid;
+}
+
+.guide .short-path-title {
+  margin: 0 0 2.1mm;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 12.3pt;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  text-align: left;
+}
+
+.short-path-list {
+  list-style: none;
+  counter-reset: path;
+  margin: 0;
+  padding: 0;
+}
+
+.short-path-list li {
+  position: relative;
+  counter-increment: path;
+  margin-bottom: 1.3mm;
+  padding-left: 8.2mm;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 9.8pt;
+  line-height: 1.4;
+  color: var(--body);
+  text-align: left;
+}
+
+.short-path-list li:last-child {
+  margin-bottom: 0;
+}
+
+.short-path-list li::before {
+  content: counter(path, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.35mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.5pt;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.short-path-list a {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: rgba(193, 79, 51, 0.45);
+  text-decoration-thickness: 0.045em;
+  text-underline-offset: 0.15em;
+}
+
+.guide .glossary {
+  width: 100%;
+  margin: 1.8mm 0 2.4mm;
+  border-collapse: collapse;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 8.7pt;
+  line-height: 1.33;
+  color: var(--body);
+}
+
+.guide .glossary thead {
+  display: table-header-group;
+}
+
+.guide .glossary thead th {
+  padding: 0 3mm 1.7mm 0;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.2pt;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--accent);
+  border-bottom: 0.8pt solid var(--ink);
+}
+
+.guide .glossary tbody th {
+  width: 38mm;
+  padding: 1.35mm 3mm 1.35mm 0;
+  vertical-align: top;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 7.2pt;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  color: var(--ink);
+  border-bottom: 0.4pt solid var(--rule-light);
+}
+
+.guide .glossary td {
+  padding: 1.35mm 0;
+  vertical-align: top;
+  text-align: left;
+  border-bottom: 0.4pt solid var(--rule-light);
+}
+
+.guide .glossary tr {
+  break-inside: avoid;
+}
+
+.guide .quiz-intro {
+  margin: 0 0 2.8mm;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 11.4pt;
+  line-height: 1.36;
+  color: #4a443a;
+  text-align: left;
+}
+
+.quiz-item {
+  margin-top: 4.1mm;
+  break-inside: avoid;
+}
+
+.quiz-item + .quiz-item {
+  padding-top: 3mm;
+  border-top: 0.4pt solid var(--rule-light);
+}
+
+.guide .quiz-question {
+  display: flex;
+  align-items: baseline;
+  gap: 2.7mm;
+  margin: 0 0 1.9mm;
+  font-size: 10pt;
+  line-height: 1.31;
+  text-align: left;
+  color: var(--ink);
+}
+
+.quiz-num {
+  flex: none;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.65pt;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.quiz-stem strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.quiz-options {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 5mm;
+  row-gap: 1.45mm;
+  margin: 0;
+  padding: 0 0 0 7.4mm;
+}
+
+.quiz-options li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5mm;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 8.65pt;
+  line-height: 1.34;
+  color: var(--body);
+  text-align: left;
+}
+
+.option-letter {
+  flex: none;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.4pt;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.guide .guide-rule {
+  margin: 5.2mm 0 0;
+  padding: 0;
+  border: 0;
+  border-top: 0.55pt solid var(--rule);
+}
+
+.answer-key {
+  margin-top: 4mm;
+  padding: 3.5mm 4.5mm 3.7mm;
+  background: var(--paper-tint);
+  border-top: 0.9pt solid var(--ink);
+  break-inside: avoid;
+}
+
+.answers-title {
+  margin: 0 0 2.1mm;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 15.5pt;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.guide .answers-list {
+  margin: 0;
+  padding-left: 6mm;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 9.15pt;
+  line-height: 1.41;
+  color: var(--body);
+  text-align: left;
+}
+
+.guide .answers-list li {
+  margin-bottom: 1.8mm;
+  padding-left: 0.5mm;
+}
+
+.guide .answers-list li:last-child {
+  margin-bottom: 0;
+}
+
+.guide .answers-list li::marker {
+  color: var(--accent);
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 0.78em;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ */
+/* Back matter                                                        */
+/* ------------------------------------------------------------------ */
+
+.backmatter {
+  break-before: page;
+  padding-top: 1mm;
+}
+
+.back-head {
+  border-bottom: 1.15pt solid var(--ink);
+  padding-bottom: 4.6mm;
+  margin-bottom: 4.7mm;
+}
+
+.back-title {
+  font-size: 33pt;
+  line-height: 1.04;
+  margin-top: 2mm;
+}
+
+.back-deck {
+  max-width: 148mm;
+  margin: 3.4mm 0 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 12.5pt;
+  line-height: 1.36;
+  color: #4e473c;
+  text-wrap: pretty;
+}
+
+.sources-intro {
+  max-width: 158mm;
+  margin: 0 0 3.8mm;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 9.1pt;
+  line-height: 1.48;
+  color: #514a3f;
+  text-wrap: pretty;
+}
+
+.sources {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.src-item {
+  display: grid;
+  grid-template-columns: 8.3mm minmax(0, 1fr);
+  column-gap: 2.2mm;
+  padding: 2.0mm 0 1.9mm;
+  border-bottom: 0.4pt solid var(--rule-light);
+  break-inside: avoid;
+}
+
+.src-num {
+  padding-top: 0.85mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 7pt;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.src-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+  align-items: baseline;
+}
+
+.src-title {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 9.35pt;
+  font-weight: 600;
+  line-height: 1.29;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.src-sec {
+  flex: none;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.1pt;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.075em;
+  white-space: nowrap;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+
+.src-url {
+  display: block;
+  margin-top: 0.8mm;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 6.55pt;
+  line-height: 1.4;
+  color: #7e3c2b;
+  text-decoration-line: underline;
+  text-decoration-color: rgba(126, 60, 43, 0.32);
+  text-decoration-thickness: 0.03em;
+  text-underline-offset: 0.11em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.sources-end {
+  margin-top: 4.6mm;
+  padding-top: 3.2mm;
+  border-top: 0.65pt solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  gap: 8mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.5pt;
+  line-height: 1.45;
+  letter-spacing: 0.05em;
+  color: var(--meta);
+}
+
+/* ------------------------------------------------------------------ */
+/* Reading notes                                                       */
+/* ------------------------------------------------------------------ */
+
+.notes {
+  break-before: page;
+  padding-top: 1mm;
+}
+
+.notes-head {
+  border-bottom: 1.15pt solid var(--ink);
+  padding-bottom: 4.8mm;
+}
+
+.notes-title {
+  font-size: 33pt;
+  line-height: 1.04;
+  margin-top: 2mm;
+}
+
+.notes-deck {
+  margin: 3.7mm 0 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 12.5pt;
+  line-height: 1.36;
+  color: #4e473c;
+}
+
+.notes-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8mm;
+  margin-top: 6.4mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.7pt;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--meta);
+}
+
+.notes-meta .line {
+  display: inline-block;
+  border-bottom: 0.55pt solid #b9ae9b;
+  width: 35mm;
+  margin-left: 1.8mm;
+  height: 1em;
+  vertical-align: -1.5pt;
+}
+
+.notes-section {
+  margin-top: 6.4mm;
+  break-inside: avoid;
+}
+
+.notes-section-label {
+  display: flex;
+  align-items: center;
+  gap: 2.6mm;
+  margin-bottom: 2.8mm;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 6.5pt;
+  font-weight: 650;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.notes-section-label::before {
+  content: "";
+  display: block;
+  width: 1.6mm;
+  height: 1.6mm;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.note-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 8.7mm,
+    #ddd5c6 8.7mm,
+    #ddd5c6 calc(8.7mm + 0.4pt)
+  );
+  height: 44.2mm;
+}
+
+.notes-colophon {
+  margin-top: 7.5mm;
+  padding-top: 3.6mm;
+  border-top: 0.65pt solid var(--rule);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 8.1pt;
+  line-height: 1.48;
+  color: var(--meta);
+  max-width: 153mm;
+}

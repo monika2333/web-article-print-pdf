@@ -1,0 +1,155 @@
+<!doctype html>
+<!--
+  Structural skeleton for the Print Reading Edition.
+  Pair with templates/print.css. Replace @@TOKENS@@ and repeat the marked
+  blocks. This file is documentation, not a standalone build.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>@@TITLE@@ — @@AUTHOR@@ · Print Reading Edition</title>
+<meta name="author" content="@@AUTHOR@@">
+<meta name="description" content="A4 print reading edition of @@TITLE@@.">
+<link rel="stylesheet" href="print.css">
+</head>
+<body>
+
+<!-- PAGE 1 · unnumbered cover. @page :first { margin:0 } gives it the full sheet. -->
+<section class="cover" id="cover">
+  <div class="cover-top">
+    <span class="brand">@@PUBLICATION@@</span>
+    <span class="edition">Print Reading Edition</span>
+  </div>
+  <div class="cover-title">
+    <span class="line">@@TITLE_LINE_1@@</span>
+    <span class="line italic">@@TITLE_LINE_2@@</span>
+  </div>
+  <p class="cover-subtitle">@@SUBTITLE@@</p>
+  <div class="cover-lower">
+    <div class="cover-left">
+      <div class="cover-label">Words by</div>
+      <div class="cover-author">@@AUTHOR@@</div>
+      <div class="cover-facts">
+        <div><div class="cover-fact-label">Published</div><div class="cover-fact-value">@@DATE@@</div></div>
+        <div><div class="cover-fact-label">Reading time</div><div class="cover-fact-value">≈ @@MINUTES@@ minutes</div></div>
+        <div class="wide"><div class="cover-fact-label">Extent</div><div class="cover-fact-value">@@SECTIONS@@ sections · @@FIGURES@@ figures · @@WORDS@@ words</div></div>
+      </div>
+      <blockquote class="cover-quote">“@@PULL_QUOTE@@”</blockquote>
+      <div class="cover-quote-source">From the essay</div>
+    </div>
+    <figure class="cover-figure">
+      <img src="assets/figures/figure-01.jpg" alt="@@ALT@@">
+      <figcaption><span class="fig-label">FIG. 01</span><span>@@CAPTION@@</span></figcaption>
+    </figure>
+  </div>
+  <div class="cover-foot">
+    <a class="url" href="@@URL@@">@@URL_WITHOUT_SCHEME@@</a>
+    <span>A4 · Print at 100% · Saved @@SAVED@@</span>
+  </div>
+</section>
+
+<!-- PAGE 2 · contents. Fill page tokens after the first render (pages.json). -->
+<section class="toc" id="contents">
+  <div class="toc-head">
+    <div><div class="kicker">@@TITLE@@ · @@AUTHOR@@</div><h1 class="toc-title">Contents</h1></div>
+    <div class="toc-summary"><strong>@@SECTIONS@@</strong> sections · <strong>@@FIGURES@@</strong> figures<br><strong>@@WORDS@@</strong> words · ≈ <strong>@@MINUTES@@</strong> min read</div>
+  </div>
+  <div class="toc-intro">
+    <span class="toc-num">00</span>
+    <span class="toc-title-link"><a class="toc-title-link" href="#intro">Introduction</a></span>
+    <span class="toc-page">@@PAGE_INTRO@@</span>
+  </div>
+  <div class="toc-cols">
+    <div class="toc-col"><!-- .toc-row repeated for 01–12 --></div>
+    <div class="toc-col"><!-- .toc-row repeated for 13–24 --></div>
+  </div>
+  <!--
+  .toc-row markup:
+  <div class="toc-row">
+    <span class="toc-num">01</span>
+    <span class="toc-item-title"><a class="toc-title-link" href="#sec-01">Ramp into the singularity</a></span>
+    <span class="toc-page">03</span>
+  </div>
+  -->
+  <div class="toc-back">
+    <div class="toc-back-item"><span class="toc-num">A</span><a class="toc-back-link" href="#sources">Sources &amp; further reading</a><span class="toc-page">@@PAGE_SOURCES@@</span></div>
+    <div class="toc-back-item"><span class="toc-num">B</span><a class="toc-back-link" href="#notes">Reading notes</a><span class="toc-page">@@PAGE_NOTES@@</span></div>
+  </div>
+  <div class="edition-note">
+    <div>
+      <div class="label">A note on this edition</div>
+      <p>Say exactly what was reproduced, what site chrome was omitted, and which additions (numbers, captions, front matter) are editorial.</p>
+      <p>Text and figures © @@AUTHOR@@. Prepared from the public web edition saved on @@SAVED@@, for personal study and reading.</p>
+    </div>
+    <div class="wash">
+      <div class="label">Reading &amp; printing</div>
+      <ul class="print-tips">
+        <li>Underlined text is clickable in this PDF. A numbered list of the essay’s links begins on page @@PAGE_SOURCES@@; a ruled notes page follows on page @@PAGE_NOTES@@.</li>
+        <li>Print at 100% on A4, single- or double-sided (long-edge binding). Color is best for the charts; the type and links remain legible in grayscale.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!--
+  OPTIONAL SUPPLEMENTAL READING GUIDE (user-supplied companion, not the article).
+  Insert a <section class="guide" id="guide"> here, after the contents and before
+  <main class="essay">. Label it as supplemental material, add a feature row in
+  the contents, shift essay page numbers, and give it its own bookmark branch.
+  See references/design-recipe.md §11 and templates/guide_build.example.py.
+-->
+
+<!-- PAGE 3+ · the essay. Opener → intro → repeated numbered sections. -->
+<main class="essay" id="essay">
+  <header class="opener">
+    <div class="essay-kicker">The Essay</div>
+    <h1 class="essay-title">@@TITLE_HTML@@</h1>
+    <p class="essay-subtitle">@@SUBTITLE@@</p>
+    <div class="essay-byline"><span class="name">@@AUTHOR@@</span><span class="sep"></span><span>@@DATE@@</span><span class="sep"></span><span>@@WORDS@@ words</span><span class="sep"></span><span>≈ @@MINUTES@@ minutes</span></div>
+  </header>
+
+  <section class="intro" id="intro">
+    <p><span class="dropcap">E</span>verything continues... <!-- .dropcap is a real span, not ::first-letter --></p>
+    <p>...</p>
+  </section>
+
+  <!-- One section per heading in the source, in original order. -->
+  <section class="section" id="sec-01">
+    <div class="section-head"><span class="sec-num">01</span><h2>Section heading</h2></div>
+    <p>Body copy...</p>
+    <!-- list: <ul class="article-list"><li>…</li></ul> / <ol class="article-list"> -->
+    <!-- figure: -->
+    <figure class="figure" id="fig-02" style="width:154mm">
+      <img src="assets/figures/figure-02.jpg" alt="@@ALT@@">
+      <figcaption><span class="fig-label">FIG. 02</span><span class="fig-desc">Editorial caption...</span></figcaption>
+    </figure>
+    <!-- The author's “Graph from here.” source line belongs INSIDE the figure: -->
+    <!-- <p class="source-line"><a href="…">Graph from here.</a></p> -->
+  </section>
+  <!-- ... repeat 24 sections ... -->
+</main>
+
+<!-- BACK MATTER · sources: one unique external destination per entry, in first-use order. -->
+<section class="backmatter" id="sources">
+  <div class="back-head">
+    <div class="kicker">Sources &amp; further reading</div>
+    <h1 class="back-title">The essay, linked</h1>
+    <p class="back-deck">Every destination in the essay, gathered once and in order of first appearance.</p>
+  </div>
+  <p class="sources-intro">Explain deduplication, section markers, and link normalization here.</p>
+  <ol class="sources"><!-- .src-item repeated --></ol>
+  <div class="sources-end"><span>@@N@@ unique destinations · in order of first appearance</span><span><a href="#contents">↑ Return to contents</a></span></div>
+</section>
+
+<!-- BACK MATTER · notes: keep to one page; three short prompts make it usable. -->
+<section class="notes" id="notes">
+  <div class="notes-head"><div class="kicker">Reading notes</div><h1 class="notes-title">A page to think on</h1><p class="notes-deck">Questions, counterarguments, and ideas to revisit after the last section.</p></div>
+  <div class="notes-meta"><span>Date read <span class="line"></span></span><span>Copy / source checked <span class="line"></span></span></div>
+  <div class="notes-section"><div class="notes-section-label">Key claims &amp; evidence</div><div class="note-lines"></div></div>
+  <div class="notes-section"><div class="notes-section-label">Questions &amp; disagreements</div><div class="note-lines"></div></div>
+  <div class="notes-section"><div class="notes-section-label">Ideas &amp; further reading</div><div class="note-lines"></div></div>
+  <p class="notes-colophon">This reading edition was prepared from the public web version saved on @@SAVED@@. Text and figures © @@AUTHOR@@. The original essay is at <a href="@@URL@@">@@URL_WITHOUT_SCHEME@@</a>.</p>
+</section>
+
+</body>
+</html>
